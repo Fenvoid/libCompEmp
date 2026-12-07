@@ -28,7 +28,6 @@ namespace CEConsole
             return Console.ReadLine()?.Trim();
         }
 
-        // Запрашивает подтверждение действия (y/n, да/нет)
         public static bool Confirm(string prompt = "Подтвердите действие (y/n): ")
         {
             Console.Write(prompt);

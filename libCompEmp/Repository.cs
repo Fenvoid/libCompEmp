@@ -25,7 +25,7 @@ namespace libCompEmp
             _factory = factory;
         }
 
-        // ---------- Компании ----------
+        //Компании 
 
         public Company? AddCompany(string companyName)
         {
@@ -43,7 +43,6 @@ namespace libCompEmp
                 throw new ArgumentNullException(nameof(companieslist));
             }
 
-            // делаем копию, чтобы Clear() не сломал входной список
             var items = companieslist.ToList();
 
             Context.Companies.Clear();
@@ -80,7 +79,6 @@ namespace libCompEmp
             if (company is null)
                 return;
 
-            // разрываем связь сотрудников с компанией
             foreach (var employee in company.Employees)
             {
                 employee.Company = null;
@@ -104,7 +102,7 @@ namespace libCompEmp
             return Context.Companies.FirstOrDefault(c => c.Id == id);
         }
 
-        // ---------- Сотрудники ----------
+        //Сотрудники
 
         public Employee? AddEmployee(string employeeName, Company company)
         {
@@ -134,7 +132,6 @@ namespace libCompEmp
                 throw new ArgumentNullException(nameof(emplist));
             }
 
-            // копия, вдруг передали саму company.Employees
             var items = emplist.ToList();
 
             company.Employees.Clear();
@@ -175,7 +172,7 @@ namespace libCompEmp
 
             var existing = company.Employees.FirstOrDefault(e => e.Id == employee.Id);
             if (existing is null)
-                return; // не найден - не ошибка
+                return;
 
             company.Employees.Remove(existing);
             existing.Company = null;
